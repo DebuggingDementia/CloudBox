@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: #27272A;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #09090B;
+    color: #FAFAFA;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::selection {
+    background-color: rgba(99, 102, 241, 0.3);
+    color: #FAFAFA;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #27272A;
+    border-radius: 6px;
+    border: 2px solid #09090B;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3F3F46;
+  }
+
+  :focus-visible {
+    outline: 2px solid #6366F1;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .surface {
+    @apply bg-bg-elevated border border-border rounded-lg;
+  }
+
+  .surface-hover {
+    @apply hover:bg-bg-hover transition-colors duration-150;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md font-medium transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed select-none whitespace-nowrap;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand text-white hover:bg-brand-hover px-3 py-1.5 text-sm;
+  }
+
+  .btn-secondary {
+    @apply btn bg-bg-elevated text-text border border-border hover:bg-bg-hover hover:text-text px-3 py-1.5 text-sm;
+  }
+
+  .btn-ghost {
+    @apply btn text-text-secondary hover:text-text hover:bg-bg-hover px-2.5 py-1.5 text-sm;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-red-600 px-3 py-1.5 text-sm;
+  }
+
+  .input {
+    @apply w-full bg-bg-elevated border border-border rounded-md px-3 py-2 text-sm text-text placeholder:text-text-muted focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-sm transition-colors duration-150 cursor-pointer;
+  }
+
+  .nav-item-default {
+    @apply text-text-secondary hover:text-text hover:bg-bg-hover;
+  }
+
+  .nav-item-active {
+    @apply bg-brand/15 text-brand;
+  }
+}
